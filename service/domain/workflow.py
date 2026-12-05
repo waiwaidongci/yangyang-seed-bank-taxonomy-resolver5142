@@ -1,5 +1,5 @@
 """Register seed bank taxonomy resolver business actions."""
-from . import taxonomy, accessions, loan_terms, name_resolution, loan_referrals
+from . import taxonomy, accessions, loan_terms, name_resolution, loan_referrals, bookmarks
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     accessions.configure(db)
     loan_terms.configure(db)
     loan_referrals.configure(db)
+    bookmarks.configure(db)
 
 
 ACTIONS = {
@@ -32,5 +33,20 @@ ACTIONS = {
     "loan-referral-history": loan_referrals.history,
     "stock-by-origin": loan_terms.loan_stock_by_origin,
     "preview-synonym": name_resolution.synonym_preview,
+    "open-loan-bookmark": bookmarks.open,
+    "turn-loan-bookmark-page": bookmarks.turn,
+    "read-loan-bookmark-page": bookmarks.read,
+    "loan-bookmark-status": bookmarks.status,
+    # Search vocabulary aliases: identical behaviour under the recall wording.
+    "create-search-bookmark": bookmarks.open,
+    "turn-search-bookmark": bookmarks.turn,
+    "read-search-bookmark-page": bookmarks.read,
+    "search-bookmark-status": bookmarks.status,
+    # Short vocabulary aliases.
+    "open-bookmark": bookmarks.open,
+    "next-bookmark-page": bookmarks.turn,
+    "read-bookmark-page": bookmarks.read,
+    "bookmark-status": bookmarks.status,
 }
-REPLAY_ACTIONS = ('stage-taxonomy', 'activate-taxonomy', 'submit-accession', 'declare-loan-terms')
+REPLAY_ACTIONS = ('stage-taxonomy', 'activate-taxonomy', 'submit-accession', 'declare-loan-terms',
+                  'open-loan-bookmark', 'create-search-bookmark', 'open-bookmark')

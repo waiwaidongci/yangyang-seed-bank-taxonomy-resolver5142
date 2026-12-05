@@ -92,6 +92,18 @@
     "revoke-loan-referral",
     "loan-referral-history",
     "stock-by-origin",
-    "preview-synonym"
+    "preview-synonym",
+    "open-loan-bookmark",
+    "loan-bookmark-status",
+    "turn-loan-bookmark-page",
+    "read-loan-bookmark-page",
+    "create-search-bookmark",
+    "search-bookmark-status",
+    "turn-search-bookmark",
+    "read-search-bookmark-page",
+    "open-bookmark",
+    "bookmark-status",
+    "next-bookmark-page",
+    "read-bookmark-page"
   ]
 }

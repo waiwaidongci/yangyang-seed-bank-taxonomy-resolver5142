@@ -24,3 +24,31 @@ Content-Type: application/json
     }
   }
 }
+
+###
+
+POST {{base}}/v1/actions/open-loan-bookmark
+Content-Type: application/json
+
+{
+  "day": "2026-10-09",
+  "page_size": 5,
+  "criteria": {
+    "name": "LYCOPERSICON lycopersicum",
+    "group": "research",
+    "quantity": 12
+  },
+  "client": "lab",
+  "client_ref": "bookmark-1"
+}
+
+###
+
+POST {{base}}/v1/actions/turn-loan-bookmark-page
+Content-Type: application/json
+
+{
+  "bookmark": "{{bookmark}}",
+  "page": 1,
+  "day": "2026-10-09"
+}

@@ -13,3 +13,15 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 
 只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
 审计接口只返回动作、时间和输入摘要。
+
+## 书签翻页
+
+| 动作 | 说明 |
+| --- | --- |
+| `open-loan-bookmark`（别名 `create-search-bookmark`、`open-bookmark`） | 冻结一次检索的名次，按 `client`+`client_ref` 幂等 |
+| `turn-loan-bookmark-page`（别名 `turn-search-bookmark`、`next-bookmark-page`） | 按当天借样条件翻下一张新页 |
+| `read-loan-bookmark-page`（别名 `read-search-bookmark-page`、`read-bookmark-page`） | 回读已翻页，停借位置留空 |
+| `loan-bookmark-status`（别名 `search-bookmark-status`、`bookmark-status`） | 查看游标与是否到底 |
+
+翻页动作是易变读取，不使用 Idempotency-Key；同一页的并发翻开或重试只推进一次游标。
+详见[书签翻页](BOOKMARKS.md)。
